@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancer care model explorer</title>
+<meta name="robots" content="noindex, nofollow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1196EZBQGN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1196EZBQGN',{page_title:'Cancer care model'});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, careful; few hues, lots of air.
+   IDEA: a clinician's teaching chart you can touch, like a laminated ward reference card.
+   PICTURE: the ring-and-journey model itself, large, every cell tappable.
+   COLOUR and TYPE: white ground, ink navy, ring tints plum/teal/stone; yellow for "look here"; Instrument Sans.
+   LAYOUT: model left, reading panel right; stacks on phones as controls, model, panel. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111417);--ink:light-dark(#15202b,#e7ebee);--muted:light-dark(#56616b,#9ba6af);--line:light-dark(#cfd5da,#343b41);--soft:light-dark(#f4f5f6,#1a1e22);
+--f0:light-dark(#ffffff,#1d2125);--f1:light-dark(#e9e2f4,#2c2339);--f2:light-dark(#dcefe9,#16302a);--f3:light-dark(#eae8e3,#27272a);--f4:light-dark(#f8f8f9,#15181b);
+--hl:light-dark(#ffd54a,#c99a00);--hlInk:light-dark(#3d2f00,#1a1400);
+--ta:light-dark(#d85a30,#ee8a63);--tr:light-dark(#993556,#e383a5);--tp:light-dark(#854f0b,#d9a24a);--tb:light-dark(#185fa5,#6aaaf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 8px;font-weight:600;text-wrap:balance;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.tabs{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tabs button{border:0;background:none;padding:10px 16px;border-radius:9px;min-height:44px;font-weight:500;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;gap:8px;align-items:center;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.chip[aria-pressed=false]{opacity:.55}
+.sw{width:22px;height:0;border-top:3px solid currentColor;display:inline-block}
+button:focus-visible,.cell:focus-visible{outline:3px solid var(--tb);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:12px}
+.fig{width:100%;max-width:560px;margin:0 auto;aspect-ratio:1}
+.fig svg{width:100%;height:100%;display:block;overflow:visible}
+.cell{stroke:var(--line);stroke-width:.8;cursor:pointer;transition:fill .2s}
+.cell:hover{stroke:var(--ink);stroke-width:1.4}
+.r0{fill:var(--f0)}.r1{fill:var(--f1)}.r2{fill:var(--f2)}.r3{fill:var(--f3)}.r4{fill:var(--f4)}
+.cell.sel,.cell.hi{fill:var(--hl);stroke:var(--ink);stroke-width:1.6}
+.dim .cell:not(.hi){opacity:.45}
+.lab{font-size:12px;fill:var(--muted);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lab.big{font-size:14px;fill:var(--ink);font-weight:600}
+.stg{font-size:14px;font-weight:600;fill:var(--ink)}
+.thr{pointer-events:none;transition:opacity .2s}
+.off{opacity:0}.faint{opacity:.15}
+aside{background:var(--soft);border-radius:16px;padding:clamp(18px,3vw,28px);min-height:340px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+aside h2{font-size:24px;line-height:1.15;margin:4px 0 12px;font-weight:600;text-wrap:balance}
+.k{font-size:13px;color:var(--muted);margin:14px 0 2px}
+aside p{margin:0}
+.ask{margin-top:16px!important;padding:12px 14px;border-radius:10px;background:var(--hl);color:var(--hlInk);font-weight:500}
+.nav{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.nav button{border:1px solid var(--ink);background:var(--bg);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:500}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav span{color:var(--muted);font-size:14px;margin-left:auto}
+.hint{color:var(--muted);font-size:14px;margin-top:14px}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line)}
+.foot h3{font-size:16px;margin:0 0 4px;font-weight:600}.foot p{margin:0;color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:13px;margin-top:18px}
+[hidden]{display:none!important}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <h1>Person-centred cancer care</h1>
+  <p class="lede">Who acts (rings), when (the journey around the outside), and the functions that run through every level. Tap any cell, or walk a real case through the model.</p>
+  <div class="bar">
+   <div class="tabs" role="group" aria-label="Mode">
+    <button id="mExplore" aria-pressed="true">Explore</button>
+    <button id="mCases" aria-pressed="false">Walk through a case</button>
+   </div>
+  </div>
+  <div class="bar" id="threadBar" aria-label="Show or hide threads"></div>
+  <div class="bar" id="caseBar" hidden aria-label="Choose a case"></div>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap main">
+  <div class="fig"><svg id="svg" viewBox="0 0 420 420" role="img" aria-label="Rings: person and family, care team, institutions and community, national system, global. Journey clockwise: prevent, diagnose, treat, live after."></svg></div>
+  <aside aria-live="polite">
+   <div class="tags" id="pTags"></div>
+   <h2 id="pTitle"></h2>
+   <div id="pBody"></div>
+   <p class="ask" id="pAsk"></p>
+   <div class="nav" id="pNav" hidden><button id="prev">Previous</button><button id="next">Next</button><span id="pStep"></span></div>
+   <p class="hint" id="pHint">Tap another cell, or a thread above to show or hide it.</p>
+  </aside>
+ </div>
+</main>
+<section class="band" style="padding-top:0">
+ <div class="wrap foot" style="padding-top:24px">
+  <div><h3>Quality</h3><p>Every cell asks: is this safe, effective, timely, efficient and centred on the person?</p></div>
+  <div><h3>Equity</h3><p>Every cell asks: is it fair by income, region, sex and ethnicity? Data must be broken down to see it.</p></div>
+  <div><h3>Outcome</h3><p>Live longer, live better, for everyone, affordably. Anything that does not move this is decoration.</p></div>
+ </div>
+ <p class="wrap note">Draft model for discussion. It rebuilds a doctor's patient-centred framework using health-system levels, the patient journey and Common Sense Oncology's focus on outcomes that matter. Sri Lankan examples are illustrative.</p>
+</section>
+<script>
+{
+const C=210,R=[42,78,114,150,186],ST=['Prevent','Diagnose','Treat','Live after'];
+const RINGS=[
+ {n:'Person and family',who:'Patient, family, carers'},
+ {n:'Care team',who:'Oncologists, surgeons, nurses, GPs, pharmacists, palliative care, counsellors'},
+ {n:'Institutions and community',who:'Hospitals, labs, research units, cancer registries, NGOs, support groups'},
+ {n:'National system',who:'Ministry of Health, National Cancer Control Programme, NMRA, insurers, private sector, Treasury'},
+ {n:'Global',who:'WHO, IARC, pharmaceutical industry, international trials, funders, ESMO'}];
+const CELL={
+'0-0':['Tobacco, alcohol, diet, HPV vaccination for daughters, knowing family history.','Do people know their risks, and can they act on them?'],
+'0-1':['Noticing symptoms, overcoming fear and stigma, seeking help early.','What stops people coming forward sooner?'],
+'0-2':['Understanding options, sharing decisions, paying out of pocket, travelling for care.','Can the family make an informed choice it can afford?'],
+'0-3':['Recovery, return to work, follow-up, or end-of-life care at home.','Is the person supported to live well, however long?'],
+'1-0':['GPs and MOH clinics give risk advice, vaccinate and screen opportunistically.','Is prevention part of every routine visit?'],
+'1-1':['Recognising red-flag symptoms, ordering tests, referring quickly.','How long from first visit to diagnosis?'],
+'1-2':['Tumour boards plan treatment; honest talk about benefit and harm.','Are options explained with their real benefit, not just hope?'],
+'1-3':['Surveillance, rehabilitation, symptom control, palliative care.','Is someone named as responsible after treatment ends?'],
+'2-0':['Screening programmes, well-woman clinics, NGO awareness campaigns.','Who is screened, and who is missed?'],
+'2-1':['Pathology, imaging and biopsy capacity; waiting lists; travel distance.','Where are the bottlenecks between suspicion and diagnosis?'],
+'2-2':['Cancer hospitals, radiotherapy units, pharmacy budgets, trial units.','Do capacity and drugs match need, region by region?'],
+'2-3':['Support groups, hospices, registry follow-up.','Does anyone track how survivors and families are doing?'],
+'3-0':['Tobacco and alcohol taxes, the HPV programme, national screening policy.','Is prevention funded as seriously as treatment?'],
+'3-1':['Diagnostic equipment, specialist training, referral pathways.','Is diagnostic capacity planned by population need?'],
+'3-2':['Drug approval, pricing, the essential medicines list, public versus private access.','Does each new drug’s real benefit justify its cost?'],
+'3-3':['Palliative care policy, opioid access, social protection for families.','Are survivors and dying patients covered by policy at all?'],
+'4-0':['WHO cervical cancer elimination, the tobacco convention, IARC evidence.','Which global targets has the country adopted?'],
+'4-1':['International guidelines, diagnostic technology, global benchmarks.','Are imported guidelines realistic for local resources?'],
+'4-2':['International trials, industry pricing, the ESMO value scale, treatment abroad.','Does global evidence fit local patients and budgets?'],
+'4-3':['Global survivorship and palliative standards, WHO pain guidance.','Is end-of-life care treated as a priority here?']};
+const TH=[
+ {id:'a',n:'Analytics',c:'--ta',d:'',t:'Data out, insight back: registries, survival and stage by group, waiting times, spending.'},
+ {id:'r',n:'Research',c:'--tr',d:'7 5',t:'Questions out, evidence back: trials, service studies, value assessment of new drugs.'},
+ {id:'p',n:'Policy',c:'--tp',d:'2 5',t:'Rules and resources flow in; advocacy pushes back out.'},
+ {id:'b',n:'Treatment abroad',c:'--tb',d:'11 4 2 4',t:'Families seek treatment abroad, then return for follow-up; often missing from local data.'}];
+const CASES=[
+ {n:'A new, expensive drug',steps:[
+  {c:['4-2'],t:['r'],h:'Global evidence arrives',x:'A new immunotherapy is approved abroad on an international, industry-funded trial. The benefit may be measured on a narrow endpoint.',q:'How much longer, or better, do patients actually live?'},
+  {c:['3-2'],t:['p','a'],h:'National decision',x:'The regulator registers it; the Ministry decides whether it goes on the essential medicines list and at what price.',q:'Is this the best use of the money, compared with other needs?'},
+  {c:['2-2'],t:['p'],h:'Hospital reality',x:'Cancer hospitals decide budgets, who qualifies and whether supply is reliable.',q:'Will access depend on which hospital a patient reaches?'},
+  {c:['1-2'],t:[],h:'The conversation',x:'The oncologist explains the option honestly, including modest benefit, side effects and cost.',q:'Is the patient hearing the real numbers?'},
+  {c:['0-2'],t:['b'],h:'The family decides',x:'If the drug is not available free, families pay privately, borrow, or travel abroad.',q:'Who gets the drug: those who need it, or those who can pay?'},
+  {c:['0-3','1-3','2-3'],t:['a'],h:'Did it work?',x:'Analytics should track real-world survival, quality of life and cost, broken down by group.',q:'Is the drug delivering in Sri Lanka what the trial promised?'}]},
+ {n:'Rural late diagnosis',steps:[
+  {c:['0-1'],t:[],h:'Delay at home',x:'A woman in a rural district notices a breast lump but delays because of fear, stigma, cost or caring duties.',q:'What would make her come forward sooner?'},
+  {c:['1-1'],t:[],h:'Delay at first contact',x:'The first clinic visit may not recognise the warning signs, or referral is slow.',q:'Do frontline staff know the red flags and the referral route?'},
+  {c:['2-1'],t:[],h:'Delay in the system',x:'Mammography and biopsy are far away, with waiting lists and travel costs.',q:'How many days and kilometres stand between suspicion and diagnosis?'},
+  {c:['3-0','3-1'],t:['p'],h:'Policy roots',x:'Screening policy, funding for community health workers and where equipment is placed are national decisions.',q:'Is capacity planned by where people live?'},
+  {c:['2-1','3-1'],t:['a'],h:'Seeing the gap',x:'The cancer registry shows stage at diagnosis by district, so the rural gap becomes visible.',q:'Is the data broken down so the inequity can be seen?'},
+  {c:['2-0','1-0'],t:['r','a'],h:'Testing a fix',x:'Research trials a fix, such as health workers doing breast checks; analytics then measures whether stage at diagnosis improves.',q:'Did the fix move the outcome, and for whom?'}]},
+ {n:'Treatment in India',steps:[
+  {c:['0-2'],t:['b'],h:'The decision',x:'A family takes a relative to India for surgery or radiotherapy, paying privately.',q:'What drove the choice: waiting, trust, a drug or a machine not available?'},
+  {c:['3-2','2-2'],t:['p'],h:'Why locally unmet?',x:'Waiting times, missing equipment or drugs not on the list push families out.',q:'Which local gap is this a signal of?'},
+  {c:['4-2'],t:['b'],h:'Crossing the border',x:'Care happens in another system with its own standards and prices.',q:'Is there any agreement on records, quality or follow-up?'},
+  {c:['1-3'],t:['b'],h:'Coming home',x:'The patient returns for follow-up with a plan made elsewhere.',q:'Does the local team have the records and the authority to continue care?'},
+  {c:['2-3','3-3'],t:['a'],h:'Missing from the data',x:'The treatment may never reach the local registry, so national figures are incomplete.',q:'Can treatment abroad be captured in the data?'},
+  {c:['0-2','0-3'],t:[],h:'The equity lens',x:'Only families who can afford it take this route, so outcomes widen by income.',q:'What would it take for everyone to get that care at home?'}]}];
+const $=s=>document.querySelector(s),svg=$('#svg');
+const pt=(r,a)=>(C+r*Math.cos(a)).toFixed(1)+','+(C+r*Math.sin(a)).toFixed(1);
+function arc(r0,r1,s){const a0=(-90+90*s)*Math.PI/180,a1=a0+Math.PI/2;
+ if(!r0)return`M${C},${C}L${pt(r1,a0)}A${r1},${r1} 0 0 1 ${pt(r1,a1)}Z`;
+ return`M${pt(r1,a0)}A${r1},${r1} 0 0 1 ${pt(r1,a1)}L${pt(r0,a1)}A${r0},${r0} 0 0 0 ${pt(r0,a0)}Z`}
+let h='<defs>'+TH.concat([{id:'g',c:'--muted'}]).map(t=>`<marker id="m${t.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="var(${t.c})" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>`).join('')+'</defs>';
+h+=`<circle cx="${C}" cy="${C}" r="200" fill="none" stroke="var(--muted)" stroke-width=".8" stroke-dasharray="3 4"/>`;
+[[203,10,217,10],[410,203,410,217],[217,410,203,410],[10,217,10,203]].forEach(l=>h+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#mg)"/>`);
+h+='<g id="cells">';
+for(let i=4;i>=0;i--)for(let s=0;s<4;s++)h+=`<path class="cell r${i}" data-k="${i}-${s}" d="${arc(i?R[i-1]:0,R[i],s)}" tabindex="0" role="button" aria-label="${RINGS[i].n}, ${ST[s]}"${i===4?' stroke-dasharray="4 3"':''}/>`;
+h+='</g>';
+const TL={a:[166,C,20,C,1],r:[254,C,400,C,1],p:[C,402,C,254,0],b:[178.9,241.1,72.8,347.2,1]};
+TH.forEach(t=>{const l=TL[t.id];h+=`<line class="thr" id="t${t.id}" x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="var(${t.c})" stroke-width="3" ${t.d?`stroke-dasharray="${t.d}"`:''} ${l[4]?`marker-start="url(#m${t.id})"`:''} marker-end="url(#m${t.id})"/>`});
+[['Care team',150],['Institutions',114],['National system',78],['Global',42]].forEach(([n,y])=>h+=`<text class="lab" x="${C}" y="${y}" text-anchor="middle" dominant-baseline="central">${n}</text>`);
+h+=`<text class="lab big" x="${C}" y="${C-8}" text-anchor="middle" dominant-baseline="central">Person</text><text class="lab" x="${C}" y="${C+10}" text-anchor="middle" dominant-baseline="central">and family</text>`;
+h+=`<text class="stg" x="414" y="14" text-anchor="end">Prevent</text><text class="stg" x="414" y="416" text-anchor="end">Diagnose</text><text class="stg" x="6" y="416">Treat</text><text class="stg" x="6" y="14">Live after</text>`;
+svg.innerHTML=h;
+let mode='e',sel='3-2',ci=0,si=0;const vis={a:1,r:1,p:1,b:1};
+$('#threadBar').innerHTML=TH.map(t=>`<button class="chip" data-t="${t.id}" aria-pressed="true" style="color:var(${t.c})"><span class="sw" style="border-top-style:${t.d?'dashed':'solid'}"></span><span style="color:var(--ink)">${t.n}</span></button>`).join('');
+$('#caseBar').innerHTML=CASES.map((c,i)=>`<button class="chip" data-c="${i}" aria-pressed="${i?'false':'true'}">${c.n}</button>`).join('');
+const tag=s=>`<span class="tag">${s}</span>`;
+function cellsHi(list){document.querySelectorAll('.cell').forEach(p=>{p.classList.toggle('hi',list.includes(p.dataset.k));p.classList.remove('sel')})}
+function threads(show){TH.forEach(t=>{const e=$('#t'+t.id);e.classList.toggle('off',mode==='e'&&!vis[t.id]);e.classList.toggle('faint',mode==='c'&&!show.includes(t.id))})}
+function explore(k,threadId){
+ svg.classList.remove('dim');cellsHi([]);
+ if(threadId){const t=TH.find(x=>x.id===threadId);$('#pTags').innerHTML=tag('Thread');$('#pTitle').textContent=t.n;$('#pBody').innerHTML=`<p>${t.t}</p><p class="k">Runs through</p><p>Every ring, from the person to the global level.</p>`;$('#pAsk').textContent='Where along this thread is information, evidence or support getting lost?';threads([]);return}
+ sel=k;const [i,s]=k.split('-').map(Number),d=CELL[k];
+ document.querySelector(`.cell[data-k="${k}"]`).classList.add('sel');
+ $('#pTags').innerHTML=tag(ST[s])+tag(RINGS[i].n);
+ $('#pTitle').textContent=`${ST[s]} × ${RINGS[i].n.toLowerCase()}`;
+ $('#pBody').innerHTML=`<p class="k">Who</p><p>${RINGS[i].who}</p><p class="k">What happens here</p><p>${d[0]}</p>`;
+ $('#pAsk').textContent=d[1];threads([])}
+function step(){
+ const cs=CASES[ci],st=cs.steps[si];svg.classList.add('dim');cellsHi(st.c);threads(st.t);
+ $('#pTags').innerHTML=tag(cs.n)+st.c.map(k=>{const[i,s]=k.split('-');return tag(`${ST[s]} × ${RINGS[i].n}`)}).join('')+st.t.map(x=>tag(TH.find(t=>t.id===x).n)).join('');
+ $('#pTitle').textContent=st.h;$('#pBody').innerHTML=`<p>${st.x}</p>`;$('#pAsk').textContent=st.q;
+ $('#pStep').textContent=`Step ${si+1} of ${cs.steps.length}`;$('#prev').disabled=si===0;$('#next').textContent=si===cs.steps.length-1?'Start again':'Next'}
+function setMode(m){mode=m;$('#mExplore').setAttribute('aria-pressed',m==='e');$('#mCases').setAttribute('aria-pressed',m==='c');
+ $('#threadBar').hidden=m!=='e';$('#caseBar').hidden=m!=='c';$('#pNav').hidden=m!=='c';$('#pHint').hidden=m!=='e';
+ m==='e'?explore(sel):step()}
+$('#mExplore').addEventListener('click',()=>setMode('e'));
+$('#mCases').addEventListener('click',()=>setMode('c'));
+$('#cells').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;if(mode==='c')setMode('e');explore(k)});
+$('#cells').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.k){e.preventDefault();if(mode==='c')setMode('e');explore(e.target.dataset.k)}});
+$('#threadBar').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const id=b.dataset.t;vis[id]=vis[id]?0:1;b.setAttribute('aria-pressed',!!vis[id]);vis[id]?explore(null,id):explore(sel)});
+$('#caseBar').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;ci=+b.dataset.c;si=0;document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));step()});
+$('#prev').addEventListener('click',()=>{if(si>0){si--;step()}});
+$('#next').addEventListener('click',()=>{si=si<CASES[ci].steps.length-1?si+1:0;step()});
+document.addEventListener('keydown',e=>{if(mode!=='c')return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+explore(sel);
+}
+</script>
+</body>
+</html>
