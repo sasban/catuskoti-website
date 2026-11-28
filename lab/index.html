@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catuṣkoṭi Lab — four corners to every problem</title>
+  <meta name="description" content="The Catuṣkoṭi Lab: projects that apply a four-cornered way of thinking to problems beyond gems, from health systems and education to colour and water.">
+  <meta name="author" content="Catuṣkoṭi (Pvt) Ltd">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catuṣkoṭi Lab">
+  <meta property="og:description" content="Four corners to every problem. Projects in health, education, colour and water.">
+  <meta property="og:image" content="https://catuskoti.com/Images/catuskotilogo_new.png">
+  <meta property="og:url" content="https://catuskoti.com/lab/">
+  <link rel="icon" href="../Images/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#F4F4F2; --panel:#FFFFFF; --ink:#161616; --muted:#6B6B6B; --soft:#3A3A3A; --line:#E2E2DF; --gold:#EB4709; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+    a { color: var(--ink); } a:hover { color: var(--gold); }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+    .brand { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+    .brand span { font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; }
+    nav a { text-decoration: none; padding: 10px 0; }
+    .hero { padding: 88px 0 64px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px 72px; align-items: center; }
+    .hero h1 { margin: 24px 0 28px; font-size: 64px; line-height: 1.04; letter-spacing: -0.01em; }
+    .hero h1 em { color: var(--gold); }
+    .hero p { margin: 0 0 16px; max-width: 620px; font-size: 19px; color: var(--soft); }
+    .corners { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); aspect-ratio: 1; max-width: 360px; width: 100%; justify-self: end; }
+    .corners div { display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .corners div:nth-child(2n) { border-right: 0; } .corners div:nth-child(n+3) { border-bottom: 0; }
+    .corners div:last-child { background: var(--gold); color: #fff; }
+    .corners b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1; }
+    .corners small { font-size: 13px; opacity: .8; margin-top: 6px; }
+    section.block { border-top: 1px solid var(--line); padding: 72px 0; }
+    h2 { margin: 12px 0 0; font-size: 44px; line-height: 1.08; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 36px; }
+    .card { background: var(--panel); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+    .card.feature { border-color: var(--gold); }
+    .card h3 { margin: 0; font-size: 32px; line-height: 1.1; }
+    .card p { margin: 0; color: var(--soft); }
+    .card .btn { align-self: flex-start; margin-top: 8px; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; text-decoration: none; font-weight: 600; font-size: 15px; background: var(--ink); color: var(--bg); }
+    .btn:hover { background: var(--gold); color: #fff; }
+    .btn.line { background: none; color: var(--ink); border: 1px solid var(--ink); font-weight: 500; }
+    .earlier { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .earlier li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .earlier b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.1; }
+    .earlier span { color: var(--soft); }
+    .ask { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center; justify-content: space-between; }
+    .ask p { margin: 16px 0 0; max-width: 620px; color: var(--soft); }
+    .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+    footer { border-top: 1px solid var(--line); }
+    footer .wrap { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: var(--muted); }
+    footer a { color: var(--muted); }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 20px; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 56px 0 48px; }
+      .hero h1 { font-size: 44px; }
+      .corners { justify-self: start; max-width: 300px; }
+      h2 { font-size: 34px; }
+      .card { padding: 24px; }
+      .earlier li { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1196EZBQGN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1196EZBQGN');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h)) gtag('event', 'whatsapp_click', {link_url: h, transport_type: 'beacon'});
+      else if (/^mailto:/i.test(h)) gtag('event', 'email_click', {link_url: h, transport_type: 'beacon'});
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="../" class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" fill="none" stroke="#161616" stroke-width="1.2"></rect><line x1="14" y1="1" x2="14" y2="27" stroke="#161616" stroke-width="1.2"></line><line x1="1" y1="14" x2="27" y2="14" stroke="#161616" stroke-width="1.2"></line><rect x="15.5" y="15.5" width="10" height="10" fill="#EB4709"></rect></svg>
+      <span style="color:var(--gold)">Catuṣkoṭi</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#ask">Bring a problem</a>
+      <a href="../">Gems and colour</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="mono">Catuṣkoṭi Lab</div>
+      <h1 class="serif">Four corners to <em>every</em> problem</h1>
+      <p>Catuṣkoṭi is Nāgārjuna’s four-cornered logic. A claim can be true, false, both, or neither. We use it as a working habit: look at a problem from every corner before deciding what it is.</p>
+      <p>Our day job is Ceylon gems and colour science. The Lab is where the same habit meets problems elsewhere: health systems, education, water and measurement.</p>
+    </div>
+    <div class="corners" aria-hidden="true">
+      <div><b>Is</b><small>true</small></div>
+      <div><b>Is not</b><small>false</small></div>
+      <div><b>Both</b><small>true and false</small></div>
+      <div><b>Neither</b><small>the fourth corner</small></div>
+    </div>
+  </div>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="mono">Projects</div>
+      <h2 class="serif">Things we are building and testing</h2>
+      <div class="grid">
+        <article class="card feature">
+          <div class="mono">Health systems · 2026</div>
+          <h3 class="serif">Person-centred cancer care</h3>
+          <p>A rebuilt framework for cancer care: who acts, at what stage of the journey, and the analytics, research and policy that run through every level. Explore it, or walk real cases through it.</p>
+          <a class="btn" href="../cancer-care/">Open the model</a>
+        </article>
+        <article class="card">
+          <div class="mono">Colour science</div>
+          <h3 class="serif">Colour Physics</h3>
+          <p>Measuring colour properly, from the physics of light to the chemistry of dyes, with lab-tracking tools built for industry.</p>
+          <a class="btn line" href="https://colourphysics.com">Visit Colour Physics</a>
+        </article>
+        <article class="card">
+          <div class="mono">Education · pilot</div>
+          <h3 class="serif">Family calendar, untangled</h3>
+          <p>Turning the flood of school, sport and tuition messages into one calendar, and flagging clashes before they happen.</p>
+        </article>
+        <article class="card">
+          <div class="mono">Water</div>
+          <h3 class="serif">Treatment plant advisory</h3>
+          <p>Practical help with sewage and wastewater treatment plants: diagnosing what goes wrong in the chemistry and biology, and fixing it.</p>
+        </article>
+      </div>
+
+      <ul class="earlier" aria-label="Earlier work">
+        <li><b>Huey</b><span>Colour measurement for tea, hardware and software, built to make tasting more consistent.</span></li>
+        <li><b>Spoken ESL</b><span>Learning spoken English for Sinhala speakers, from a national literacy project.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="ask">
+    <div class="wrap ask">
+      <div>
+        <div class="mono">Bring a problem</div>
+        <h2 class="serif">Got something with many corners?</h2>
+        <p>If you are stuck on a messy problem in health, education, colour or water, we are happy to think it through with you.</p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="https://wa.me/94770101730">WhatsApp +94 77 010 1730</a>
+        <a class="btn line" href="mailto:contactus@catuskoti.com">contactus@catuskoti.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Catuṣkoṭi (Pvt) Ltd · Reg. No. PV 00240773</span>
+    <span><a href="../">Catuṣkoṭi gems and colour</a> · <a href="https://tejagems.com">Téja</a> · <a href="https://colourphysics.com">Colour Physics</a></span>
+  </div>
+</footer>
+</body>
+</html>
