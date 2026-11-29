@@ -115,6 +115,8 @@
     button:hover { background: var(--gold); }
     footer { border-top: 1px solid var(--line); }
     footer .wrap { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: var(--muted); }
+    #work .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 760px) { #work .grid2 { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 640px) {
       .wrap { padding: 0 20px; }
       .hero { padding: 64px 0 56px; }
@@ -154,6 +156,7 @@
       <a href="lab/">Lab</a>
       <a href="about/">About</a>
       <a href="#contact">Contact</a>
+      <a href="https://tejagems.com">Téja ↗</a>
     </nav>
   </div>
 </header>
@@ -250,8 +253,7 @@
   <section id="work" class="offer">
     <div class="wrap">
       <p class="mono">Work with us</p>
-      <h2 class="serif">Three ways in.</h2>
-      <p style="color:var(--soft);max-width:680px;margin:20px 0 0">Buying a single stone or a piece of jewellery? That is <a href="https://tejagems.com">Téja</a>, our jewellery house.</p>
+      <h2 class="serif">Four ways in.</h2>
       <div class="grid2">
         <article id="land" class="card">
           <p class="mono">01 · For mining teams</p>
@@ -286,6 +288,17 @@
           </ul>
           <a class="btn line" href="#contact" data-topic="Colour advice for industry">Talk to us about a problem</a>
           <a href="https://colourphysics.com" style="font-size:15px">Colour Physics →</a>
+        </article>
+        <article id="private" class="card">
+          <p class="mono">04 · For private buyers</p>
+          <h3 class="serif">One stone, chosen for you.</h3>
+          <p>Certified Ceylon gems and bespoke jewellery, from our own mines, through Téja, our jewellery house.</p>
+          <ul>
+            <li>Individual certified stones</li>
+            <li>Bespoke rings and jewellery</li>
+            <li>Viewing at 54 Kitulwatta Road, Colombo 08</li>
+          </ul>
+          <a class="btn line" href="https://tejagems.com">Visit Téja ↗</a>
         </article>
       </div>
     </div>
